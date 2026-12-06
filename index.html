@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23001038'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='cursive' font-size='20' fill='%238fc0ff'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600&family=Heebo:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: festive but elegant, family invitation, airy uppercase like the printed card
    IDEA: the neon-lit carton itself, then a second neon panel to reply
@@ -30,6 +30,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 "Nunito Sa
 .bar{height:2px;background:var(--glow);box-shadow:0 0 6px var(--neon),0 0 14px var(--neon);border-radius:2px}
 .up{text-transform:uppercase;letter-spacing:.32em}
 a{color:inherit}
+html[lang=he] body,html[lang=he] input,html[lang=he] textarea,html[lang=he] button,html[lang=he] .cta,html[lang=he] .form h2{font-family:"Heebo",system-ui,sans-serif!important}
+html[lang=he] *{letter-spacing:.03em!important}
+html[lang=he] .up,html[lang=he] legend,html[lang=he] .form h2,html[lang=he] .merci{font-weight:400}
+html[lang=he] #tel{direction:ltr;text-align:right}
+html[lang=he] .gp{font-size:clamp(13px,3.1vw,16px)}html[lang=he] .joy{font-size:clamp(13px,3.2vw,16px)}html[lang=he] .ev h2{font-size:clamp(14px,3.5vw,17px)}html[lang=he] .when{font-size:clamp(14px,3.4vw,17px)}html[lang=he] .where{font-size:clamp(13px,3.1vw,15px)}html[lang=he] .foot .up{font-size:clamp(13px,3.2vw,16px)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -56,7 +61,7 @@ a{color:inherit}
  <div class="iin">
   <div id="heroSlot"></div>
   <p class="ifor" id="ifor"></p>
-  <button class="cta igo" id="go" type="button">Ouvrez l’invitation</button>
+  <button class="cta igo" id="go" type="button" data-he="פתחו את ההזמנה">Ouvrez l’invitation</button>
  </div>
 </div>
 <audio id="mus" src="musique.mp3" loop preload="auto"></audio>
@@ -114,11 +119,11 @@ a{color:inherit}
 <main class="wrap">
  <article class="card neonbox" aria-label="Carton d'invitation">
   <div class="gp up">
-   <div>Denise<br>Toledano<div class="bar"></div></div>
-   <div>Joseph et Hélène<br>Merran<div class="bar"></div></div>
+   <div><span data-he="דניז טולדנו">Denise<br>Toledano</span><div class="bar"></div></div>
+   <div><span data-he="יוסף והלן|מרן">Joseph et Hélène<br>Merran</span><div class="bar"></div></div>
   </div>
-  <p class="par up">Karen et Chmouel<br>Shani et Ava</p>
-  <p class="joy up">Ont la joie de vous convier à la Bar-Mitsvah<br>de leur fils et frère</p>
+  <p class="par up" data-he="קרן ושמואל|שני ואווה">Karen et Chmouel<br>Shani et Ava</p>
+  <p class="joy up" data-he="שמחים להזמינכם לבר המצווה|של נכדם, בנם ואחיהם">Ont la joie de vous convier à la Bar-Mitsvah<br>de leur petit-fils, fils et frère</p>
 
   <div id="heroHome"></div><div class="hero" id="hero"><svg viewBox="0 0 575 415" role="img" aria-label="Lenny, en lettres néon, avec un clavier de piano">
    <defs>
@@ -143,16 +148,16 @@ a{color:inherit}
 
   <section class="ev" id="ev">
    <div id="evT">
-    <h2 class="up">Mise des Téfilines</h2><div class="bar"></div>
-    <div class="when up">Jeudi 8 avril 2027<br>à 9h00</div>
-    <div class="where">Synagogue de Charenton<br>42 ter rue des Bordeaux<br>94220 Charenton-le-Pont</div>
+    <h2 class="up" data-he="הנחת תפילין">Mise des Téfilines</h2><div class="bar"></div>
+    <div class="when up" data-he="יום חמישי, א׳ בניסן תשפ״ז|8 באפריל 2027 · 9:00">Jeudi 8 avril 2027<br>à 9h00</div>
+    <div class="where" data-he-html="בית הכנסת של שרנטון&lt;br&gt;&lt;span dir=&quot;ltr&quot;&gt;42 ter rue des Bordeaux&lt;br&gt;94220 Charenton-le-Pont&lt;/span&gt;">Synagogue de Charenton<br>42 ter rue des Bordeaux<br>94220 Charenton-le-Pont</div>
     <div class="act" id="a1"></div>
    </div>
    <div class="v" id="evV" aria-hidden="true"></div>
    <div id="evS">
-    <h2 class="up">La Soirée</h2><div class="bar"></div>
-    <div class="when up">Dimanche 11 avril 2027<br>à 19h30</div>
-    <div class="where">InterContinental Paris –<br>Champs-Élysées<br>64 avenue Marceau<br>75008 Paris</div>
+    <h2 class="up" data-he="הערב החגיגי">La Soirée</h2><div class="bar"></div>
+    <div class="when up" data-he="יום ראשון, ד׳ בניסן תשפ״ז|11 באפריל 2027 · 19:30">Dimanche 11 avril 2027<br>à 19h30</div>
+    <div class="where" data-he-html="&lt;span dir=&quot;ltr&quot;&gt;InterContinental Paris –&lt;br&gt;Champs-Élysées&lt;br&gt;64 avenue Marceau&lt;br&gt;75008 Paris&lt;/span&gt;">InterContinental Paris –<br>Champs-Élysées<br>64 avenue Marceau<br>75008 Paris</div>
     <div class="act" id="a2"></div>
    </div>
   </section>
@@ -160,8 +165,8 @@ a{color:inherit}
   <div class="foot">
    <div class="bar"></div>
    <div class="for" id="for"></div>
-   <div class="up" style="font-size:clamp(11px,2.8vw,14px)">Merci de confirmer votre présence</div>
-   <a class="cta" href="#repondre">Je réponds</a>
+   <div class="up" style="font-size:clamp(11px,2.8vw,14px)" data-he="נא לאשר הגעה">Merci de confirmer votre présence</div>
+   <a class="cta" href="#repondre" data-he="לאישור הגעה">Je réponds</a>
    <div class="done" id="already"></div>
   </div>
  </article>
@@ -205,42 +210,42 @@ legend{padding:0 8px;font-size:14px;letter-spacing:.24em;text-transform:uppercas
 </style>
 <section class="reply" id="repondre">
  <form class="form neonbox" id="f" novalidate>
-  <h2>Votre réponse</h2><div class="bar"></div>
-  <p class="sub">Une réponse par famille ou par foyer, s'il vous plaît.</p>
+  <h2 data-he="אישור הגעה">Votre réponse</h2><div class="bar"></div>
+  <p class="sub" data-he="תשובה אחת לכל משפחה, בבקשה.">Une réponse par famille ou par foyer, s'il vous plaît.</p>
 
-  <label for="nom">Nom et prénom (ou « Famille … »)</label>
+  <label for="nom" data-he="שם מלא (או «משפחת …»)">Nom et prénom (ou « Famille … »)</label>
   <input type="text" id="nom" autocomplete="name" required>
 
   <fieldset id="fsT">
-   <legend>Mise des Téfilines</legend>
-   <div class="meta">Jeudi 8 avril · 9h00 · Synagogue de Charenton</div>
-   <div class="seg" data-ev="t"><button type="button" data-v="oui" aria-pressed="false">Présent(s)</button><button type="button" data-v="non" aria-pressed="false">Absent(s)</button></div>
+   <legend data-he="הנחת תפילין">Mise des Téfilines</legend>
+   <div class="meta" data-he="יום חמישי, 8 באפריל · 9:00 · בית הכנסת של שרנטון">Jeudi 8 avril · 9h00 · Synagogue de Charenton</div>
+   <div class="seg" data-ev="t"><button type="button" data-v="oui" aria-pressed="false" data-he="נגיע">Présent(s)</button><button type="button" data-v="non" aria-pressed="false" data-he="לא נגיע">Absent(s)</button></div>
    <div class="cnt hide" id="ct"></div><p class="meta lim hide" id="lt"></p>
   </fieldset>
 
   <fieldset id="fsS">
-   <legend>La Soirée</legend>
-   <div class="meta">Dimanche 11 avril · 19h30 · InterContinental Paris</div>
-   <div class="seg" data-ev="s"><button type="button" data-v="oui" aria-pressed="false">Présent(s)</button><button type="button" data-v="non" aria-pressed="false">Absent(s)</button></div>
+   <legend data-he="הערב החגיגי">La Soirée</legend>
+   <div class="meta" data-he="יום ראשון, 11 באפריל · 19:30 · InterContinental Paris">Dimanche 11 avril · 19h30 · InterContinental Paris</div>
+   <div class="seg" data-ev="s"><button type="button" data-v="oui" aria-pressed="false" data-he="נגיע">Présent(s)</button><button type="button" data-v="non" aria-pressed="false" data-he="לא נגיע">Absent(s)</button></div>
    <div class="cnt hide" id="cs"></div><p class="meta lim hide" id="ls"></p>
   </fieldset>
 
-  <label for="tel">Téléphone (facultatif)</label>
+  <label for="tel" data-he="טלפון (לא חובה)">Téléphone (facultatif)</label>
   <input type="tel" id="tel" autocomplete="tel" inputmode="tel">
 
-  <label for="msg">Un mot pour Lenny (facultatif)</label>
+  <label for="msg" data-he="ברכה ללני (לא חובה)">Un mot pour Lenny (facultatif)</label>
   <textarea id="msg"></textarea>
 
   <div class="err" id="err" role="alert"></div>
-  <button class="cta send" type="submit" id="bSend">Envoyer ma réponse</button>
-  <p class="note hide" id="alt"><a id="altLink" href="#" target="_blank" rel="noopener">Envoyer autrement</a></p>
+  <button class="cta send" type="submit" id="bSend" data-he="שליחת התשובה">Envoyer ma réponse</button>
+  <p class="note hide" id="alt"><a id="altLink" href="#" target="_blank" rel="noopener" data-he="שליחה בדרך אחרת">Envoyer autrement</a></p>
 
   <div class="hide" id="out" role="status">
    <p class="merci" id="mTitle"></p>
    <p class="note" id="mNote" style="margin-top:6px"></p>
    <div class="recap" id="recap"></div>
    <div class="row2">
-    <button type="button" class="ghost" id="edit">Modifier ma réponse</button>
+    <button type="button" class="ghost" id="edit" data-he="עריכת התשובה">Modifier ma réponse</button>
    </div>
   </div>
  </form>
@@ -253,25 +258,38 @@ let RID = '';
 try{ RID = localStorage.getItem('lenny_rid') || ''; if(!RID){ RID = Math.random().toString(36).slice(2,12) + Date.now().toString(36); localStorage.setItem('lenny_rid', RID); } }catch(_){}
 
 const EV = {
- t:{t:'Mise des Téfilines de Lenny',d:'20270408T090000/20270408T113000',loc:'Synagogue de Charenton, 42 ter rue des Bordeaux, 94220 Charenton-le-Pont'},
- s:{t:'Soirée Bar-Mitsvah de Lenny',d:'20270411T193000/20270412T010000',loc:'InterContinental Paris - Champs-Élysées, 64 avenue Marceau, 75008 Paris'}
+ t:{t:'Mise des Téfilines de Lenny',th:'הנחת תפילין – לני',d:'20270408T090000/20270408T113000',loc:'Synagogue de Charenton, 42 ter rue des Bordeaux, 94220 Charenton-le-Pont'},
+ s:{t:'Soirée Bar-Mitsvah de Lenny',th:'בר המצווה של לני – הערב החגיגי',d:'20270411T193000/20270412T010000',loc:'InterContinental Paris - Champs-Élysées, 64 avenue Marceau, 75008 Paris'}
 };
-const links = e => {
+const links = (e, he) => {
  const q = encodeURIComponent(e.loc);
- const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.t)+'&dates='+e.d+'&ctz=Europe/Paris&location='+q;
- return `<a class="chip" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Plan</a>`+
+ const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(he ? e.th : e.t)+'&dates='+e.d+'&ctz=Europe/Paris&location='+q;
+ return `<a class="chip" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${he ? 'מפה' : 'Plan'}</a>`+
   `<a class="chip" href="https://waze.com/ul?q=${q}&navigate=yes" target="_blank" rel="noopener">Waze</a>`+
-  `<a class="chip" href="${cal}" target="_blank" rel="noopener">Agenda</a>`;
+  `<a class="chip" href="${cal}" target="_blank" rel="noopener">${he ? 'ליומן' : 'Agenda'}</a>`;
 };
 document.getElementById('a1').innerHTML = links(EV.t);
 document.getElementById('a2').innerHTML = links(EV.s);
 
 const $ = id => document.getElementById(id);
 
+/* ---------- langue : suffixe -he dans le lien (ou #he) ---------- */
+const HASH = decodeURIComponent((location.hash||'').slice(1));
+const HE = /(^|-)he$/.test(HASH);
+const T = (fr, he) => HE ? he : fr;
+if(HE){
+ document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl';
+ document.title = 'בר המצווה של לני';
+ const esc1 = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ document.querySelectorAll('[data-he]').forEach(el => { el.innerHTML = el.dataset.he.split('|').map(esc1).join('<br>'); });
+ document.querySelectorAll('[data-he-html]').forEach(el => { el.innerHTML = el.dataset.heHtml; });
+ $('a1').innerHTML = links(EV.t, 1); $('a2').innerHTML = links(EV.s, 1);
+}
+
 /* lien personnel : #i-<id>-<e><a><c>-<nom hex>-<signature> */
 let G = null, GCODE = '';
 {
- const m = /^i-([a-z0-9]{4,12})-([123])(\d)(\d)-([0-9a-f]{0,200})-([0-9a-f]{12})$/.exec(decodeURIComponent((location.hash||'').slice(1)));
+ const m = /^i-([a-z0-9]{4,12})-([123])(\d)(\d)-([0-9a-f]{0,200})-([0-9a-f]{12})(?=$|-(?:he|fr)$)/.exec(HASH);
  if(m){
   let nom = '';
   try{ nom = new TextDecoder().decode(new Uint8Array((m[5].match(/../g)||[]).map(x => parseInt(x,16)))); }catch(_){}
@@ -286,19 +304,26 @@ const ADULTS = !G || G.a > 0;
 const SOLO = !!G && G.a + G.c === 1; // une seule personne : présent / absent suffit
 
 const st = {t: INV.t?null:'na', s: INV.s?null:'na', ta: G?G.a:1, tc: G?G.c:0, sa: G?G.a:1, sc: G?G.c:0};
-const stepper = (k,lab) => `<div class="step"><span>${lab}</span><button type="button" data-k="${k}" data-d="-1" aria-label="${lab} moins">−</button><b id="n_${k}">${st[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="${lab} plus">+</button></div>`;
-$('ct').innerHTML = (ADULTS?stepper('ta','Adultes'):'')+(KIDS?stepper('tc','Enfants'):'');
-$('cs').innerHTML = (ADULTS?stepper('sa','Adultes'):'')+(KIDS?stepper('sc','Enfants'):'');
-if(SOLO) document.querySelectorAll('.seg button').forEach(x => x.textContent = x.dataset.v==='oui' ? 'Présent' : 'Absent');
+const stepper = (k,lab) => `<div class="step"><span>${lab}</span><button type="button" data-k="${k}" data-d="-1" aria-label="${lab} ${T('moins','פחות')}">−</button><b id="n_${k}">${st[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="${lab} ${T('plus','יותר')}">+</button></div>`;
+const LA = T('Adultes','מבוגרים'), LE = T('Enfants','ילדים');
+$('ct').innerHTML = (ADULTS?stepper('ta',LA):'')+(KIDS?stepper('tc',LE):'');
+$('cs').innerHTML = (ADULTS?stepper('sa',LA):'')+(KIDS?stepper('sc',LE):'');
+if(SOLO) document.querySelectorAll('.seg button').forEach(x => x.textContent = x.dataset.v==='oui' ? T('Présent','אגיע') : T('Absent','לא אגיע'));
 if(!(KIDS && ADULTS)){ $('ct').style.gridTemplateColumns = $('cs').style.gridTemplateColumns = '1fr'; }
 
 if(G){
- if(G.nom){ $('for').textContent = 'Invitation pour ' + G.nom; $('nom').value = G.nom; }
+ if(G.nom){ $('for').textContent = T('Invitation pour ','הזמנה עבור ') + G.nom; $('nom').value = G.nom; }
  if(!INV.t){ $('evT').classList.add('hide'); $('fsT').classList.add('hide'); }
  if(!INV.s){ $('evS').classList.add('hide'); $('fsS').classList.add('hide'); }
  if(!INV.t || !INV.s){ $('evV').classList.add('hide'); $('ev').classList.add('one'); }
- const part = (n,w) => n>1 ? n + ' ' + w + 's' : '1 ' + w;
- const lim = 'Jusqu’à ' + [G.a ? part(G.a,'adulte') : '', G.c ? part(G.c,'enfant') : ''].filter(Boolean).join(' et ') + ' pour cette invitation.';
+ let lim;
+ if(HE){
+  const pa = G.a ? (G.a>1 ? G.a + ' מבוגרים' : 'מבוגר אחד') : '', pc = G.c ? (G.c>1 ? G.c + ' ילדים' : 'ילד אחד') : '';
+  lim = 'עד ' + (pa && pc ? pa + (/^\d/.test(pc) ? ' ו־' : ' ו') + pc : pa || pc) + ' בהזמנה זו.';
+ } else {
+  const part = (n,w) => n>1 ? n + ' ' + w + 's' : '1 ' + w;
+  lim = 'Jusqu’à ' + [G.a ? part(G.a,'adulte') : '', G.c ? part(G.c,'enfant') : ''].filter(Boolean).join(' et ') + ' pour cette invitation.';
+ }
  $('lt').textContent = $('ls').textContent = lim;
 }
 
@@ -314,16 +339,16 @@ document.querySelectorAll('.step button').forEach(b => b.addEventListener('click
  $('n_'+k).textContent = st[k];
 }));
 
-const pl = (n,w) => n+' '+w+(n>1?'s':'');
+const pl = (n,w) => HE ? (w==='adulte' ? (n>1 ? n+' מבוגרים' : 'מבוגר אחד') : (n>1 ? n+' ילדים' : 'ילד אחד')) : n+' '+w+(n>1?'s':'');
 const line = (ev,label) => st[ev]==='na' ? '' : st[ev]==='oui'
- ? `✅ ${label} : présent(s) — ${[st[ev+'a'] ? pl(st[ev+'a'],'adulte') : '', KIDS&&st[ev+'c'] ? pl(st[ev+'c'],'enfant') : ''].filter(Boolean).join(', ')}`
- : `❌ ${label} : absent(s)`;
+ ? `✅ ${label}${T(' : présent(s) — ',': נגיע — ')}${[st[ev+'a'] ? pl(st[ev+'a'],'adulte') : '', KIDS&&st[ev+'c'] ? pl(st[ev+'c'],'enfant') : ''].filter(Boolean).join(', ')}`
+ : `❌ ${label}${T(' : absent(s)',': לא נגיע')}`;
 
-const fmt = d => new Date(d).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
-const recapText = (nom,tel,msg) => [line('t','Mise des Téfilines (jeu. 8 avril, 9h)'), line('s','Soirée (dim. 11 avril, 19h30)')].filter(Boolean).join('\n') + (msg ? '\n\n💬 ' + msg : '');
+const fmt = d => new Date(d).toLocaleDateString(T('fr-FR','he-IL'),{day:'numeric',month:'long'});
+const recapText = (nom,tel,msg) => [line('t',T('Mise des Téfilines (jeu. 8 avril, 9h)','הנחת תפילין (יום ה׳, 8 באפריל, 9:00)')), line('s',T('Soirée (dim. 11 avril, 19h30)','הערב החגיגי (יום א׳, 11 באפריל, 19:30)'))].filter(Boolean).join('\n') + (msg ? '\n\n💬 ' + msg : '');
 function showDone(nom, maj, txt){
- $('mTitle').textContent = 'Merci ' + nom + ' !';
- $('mNote').textContent = maj ? 'Votre réponse a bien été mise à jour.' : 'Votre réponse a bien été enregistrée.';
+ $('mTitle').textContent = T('Merci ' + nom + ' !', 'תודה, ' + nom + '!');
+ $('mNote').textContent = maj ? T('Votre réponse a bien été mise à jour.','תשובתכם עודכנה.') : T('Votre réponse a bien été enregistrée.','תשובתכם נשמרה בהצלחה.');
  $('recap').textContent = txt;
  $('out').classList.remove('hide'); $('f').classList.add('sent');
  $('repondre').scrollIntoView({behavior:'smooth',block:'start'});
@@ -331,15 +356,15 @@ function showDone(nom, maj, txt){
 $('f').addEventListener('submit', async e => {
  e.preventDefault();
  const nom = $('nom').value.trim();
- if(!nom){ $('err').textContent = 'Indiquez votre nom, s’il vous plaît.'; $('nom').focus(); return; }
- if(!st.t || !st.s){ $('err').textContent = (INV.t && INV.s) ? 'Merci de répondre pour les deux événements.' : 'Merci d’indiquer votre présence.'; return; }
+ if(!nom){ $('err').textContent = T('Indiquez votre nom, s’il vous plaît.','נא למלא שם.'); $('nom').focus(); return; }
+ if(!st.t || !st.s){ $('err').textContent = (INV.t && INV.s) ? T('Merci de répondre pour les deux événements.','נא להשיב לגבי שני האירועים.') : T('Merci d’indiquer votre présence.','נא לציין אם תגיעו.'); return; }
  const vide = ['t','s'].find(ev => st[ev]==='oui' && (ADULTS ? st[ev+'a'] : 0) + (KIDS ? st[ev+'c'] : 0) === 0);
- if(vide){ $('err').textContent = 'Indiquez au moins une personne pour ' + (vide==='t' ? 'la mise des Téfilines' : 'la soirée') + ', ou choisissez « Absent(s) ».'; return; }
+ if(vide){ $('err').textContent = HE ? 'נא לציין לפחות משתתף אחד עבור ' + (vide==='t' ? 'הנחת התפילין' : 'הערב החגיגי') + ', או לבחור «לא נגיע».' : 'Indiquez au moins une personne pour ' + (vide==='t' ? 'la mise des Téfilines' : 'la soirée') + ', ou choisissez « Absent(s) ».'; return; }
  $('err').textContent = ''; $('alt').classList.add('hide');
  const tel = $('tel').value.trim(), msg = $('msg').value.trim();
  const kid = k => KIDS ? st[k] : 0;
  const data = {nom, tel, t:st.t, ta:ADULTS?st.ta:0, tc:kid('tc'), s:st.s, sa:ADULTS?st.sa:0, sc:kid('sc'), msg, id: G ? G.id : RID, g: GCODE};
- const b = $('bSend'); b.disabled = true; b.textContent = 'Envoi…';
+ const b = $('bSend'); b.disabled = true; b.textContent = T('Envoi…','שולח…');
  try{
   const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000);
   const r = await fetch(SCRIPT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(data), signal: ctl.signal});
@@ -349,10 +374,10 @@ $('f').addEventListener('submit', async e => {
   showDone(G && G.nom ? G.nom : nom, j.maj, recapText(nom,tel,msg));
   try{ localStorage.setItem('lenny_rsvp', JSON.stringify({nom, g:GCODE, at:Date.now()})); }catch(_){}
  }catch(err){
-  $('err').textContent = 'L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.';
+  $('err').textContent = T('L’envoi n’a pas abouti. Vérifiez votre connexion et réessayez.','השליחה לא הצליחה. בדקו את החיבור ונסו שוב.');
   $('altLink').href = SCRIPT_URL + '?' + new URLSearchParams(data).toString();
   $('alt').classList.remove('hide');
- }finally{ b.disabled = false; b.textContent = 'Envoyer ma réponse'; }
+ }finally{ b.disabled = false; b.textContent = T('Envoyer ma réponse','שליחת התשובה'); }
 });
 $('edit').addEventListener('click', () => {
  $('f').classList.remove('sent'); $('out').classList.add('hide');
@@ -361,7 +386,7 @@ $('edit').addEventListener('click', () => {
 
 try{
  const p = JSON.parse(localStorage.getItem('lenny_rsvp')||'null');
- if(p && p.nom && (!G || p.g === GCODE)){ $('already').textContent = p.at ? 'Vous avez répondu le ' + fmt(p.at) + '. Vous pouvez modifier votre réponse.' : ''; if(!G) $('nom').value = p.nom; }
+ if(p && p.nom && (!G || p.g === GCODE)){ $('already').textContent = p.at ? T('Vous avez répondu le ' + fmt(p.at) + '. Vous pouvez modifier votre réponse.', 'השבתם ב־' + fmt(p.at) + '. אפשר לעדכן את התשובה.') : ''; if(!G) $('nom').value = p.nom; }
 }catch(_){}
 
 /* ---------- écran d'accueil + musique ---------- */
@@ -371,8 +396,8 @@ try{
  mus.addEventListener('error', () => { hasAudio = false; snd.classList.add('hide'); });
  document.body.classList.add('locked');
  $('heroSlot').appendChild(hero);           // l'animation (re)démarre sur l'écran d'accueil
- if(G && G.nom) $('go').textContent = G.nom + ', ouvrez l’invitation';
- const setIcon = on => { $('sndW').style.display = on ? '' : 'none'; $('sndX').style.display = on ? 'none' : ''; snd.setAttribute('aria-label', on ? 'Couper la musique' : 'Remettre la musique'); snd.setAttribute('aria-pressed', String(!on)); };
+ if(G && G.nom) $('go').textContent = G.nom + T(', ouvrez l’invitation',', פתחו את ההזמנה');
+ const setIcon = on => { $('sndW').style.display = on ? '' : 'none'; $('sndX').style.display = on ? 'none' : ''; snd.setAttribute('aria-label', on ? T('Couper la musique','השתקת המוזיקה') : T('Remettre la musique','הפעלת המוזיקה')); snd.setAttribute('aria-pressed', String(!on)); };
  const fadeTo = (v, ms) => { const s = mus.volume, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / ms); try{ mus.volume = s + (v - s) * k; }catch(_){} if(k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
  $('go').addEventListener('click', () => {
   if(hasAudio){
