@@ -275,7 +275,7 @@ const $ = id => document.getElementById(id);
 /* ---------- langue : suffixe -he dans le lien (ou #he) ---------- */
 const HASH = decodeURIComponent((location.hash||'').slice(1));
 const HE = /(^|-)he(?=-|$)/.test(HASH);
-const MUS = (/(?:^|-)m([123])$/.exec(HASH) || [0,'1'])[1];
+const MUS = (/(?:^|-)m([123])$/.exec(HASH) || [0,'2'])[1];   // Stevie par défaut
 const T = (fr, he) => HE ? he : fr;
 if(HE){
  document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl';
