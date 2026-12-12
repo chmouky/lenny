@@ -64,7 +64,7 @@ html[lang=he] .gp{font-size:clamp(13px,3.1vw,16px)}html[lang=he] .joy{font-size:
   <button class="cta igo" id="go" type="button" data-he="פתחו את ההזמנה">Ouvrez l’invitation</button>
  </div>
 </div>
-<audio id="mus" src="musique.mp3" loop preload="auto"></audio>
+<audio id="mus" loop preload="auto"></audio>
 <button class="snd hide" id="snd" type="button" aria-label="Couper la musique" aria-pressed="false">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndW" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="sndX" d="M17 9l5 6M22 9l-5 6" style="display:none"/></svg>
 </button>
@@ -95,13 +95,14 @@ html[lang=he] .gp{font-size:clamp(13px,3.1vw,16px)}html[lang=he] .joy{font-size:
 .larc{animation:twinkle 1.6s 6s both}
 @keyframes twinkle{0%,100%{opacity:1}12%{opacity:.45}20%{opacity:1}34%{opacity:.6}44%{opacity:1}60%{opacity:.8}}
 @keyframes on{0%{opacity:0}8%{opacity:.9}11%{opacity:.1}16%{opacity:1}19%{opacity:.3}24%,100%{opacity:1}}
-.ev{display:grid;grid-template-columns:1fr 2px 1fr;gap:clamp(10px,3vw,22px);margin-top:clamp(18px,4vw,30px);align-items:start}
+.ev{display:grid;grid-template-columns:1fr 2px 1fr;gap:clamp(10px,3vw,22px);margin-top:clamp(18px,4vw,30px);align-items:stretch}
+#evT,#evS{display:flex;flex-direction:column}
 .ev .v{background:var(--glow);box-shadow:0 0 6px var(--neon),0 0 12px var(--neon);align-self:stretch;border-radius:2px}
 .ev h2{margin:0;font-weight:400;font-size:clamp(11.5px,2.9vw,15px)}
 .ev .bar{width:52px;margin:12px auto 14px}
 .when{font-size:clamp(12px,2.9vw,15px);letter-spacing:.2em;line-height:1.7;font-weight:400}
 .where{margin-top:12px;font-size:clamp(11.5px,2.7vw,14px);letter-spacing:.12em;line-height:1.7;color:var(--soft)}
-.act{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.act{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:auto;padding-top:14px}
 .chip{display:inline-flex;align-items:center;min-height:36px;padding:6px 11px;border:1px solid rgba(143,192,255,.55);border-radius:99px;font-size:12px;letter-spacing:.08em;text-decoration:none;color:var(--ink);background:rgba(61,139,255,.08)}
 .chip:hover,.chip:focus-visible{background:rgba(61,139,255,.25);outline:none;box-shadow:0 0 10px var(--neon)}
 .foot{margin-top:clamp(24px,5vw,34px)}
@@ -149,7 +150,7 @@ html[lang=he] .gp{font-size:clamp(13px,3.1vw,16px)}html[lang=he] .joy{font-size:
   <section class="ev" id="ev">
    <div id="evT">
     <h2 class="up" data-he="הנחת תפילין">Mise des Téfilines</h2><div class="bar"></div>
-    <div class="when up" data-he="יום חמישי, א׳ בניסן תשפ״ז|8 באפריל 2027 · 9:00">Jeudi 8 avril 2027<br>à 9h00</div>
+    <div class="when up" data-he="יום חמישי, א׳ בניסן תשפ״ז|8 באפריל 2027 · 8:30">Jeudi 8 avril 2027<br>à 8h30</div>
     <div class="where" data-he-html="בית הכנסת של שרנטון&lt;br&gt;&lt;span dir=&quot;ltr&quot;&gt;42 ter rue des Bordeaux&lt;br&gt;94220 Charenton-le-Pont&lt;/span&gt;">Synagogue de Charenton<br>42 ter rue des Bordeaux<br>94220 Charenton-le-Pont</div>
     <div class="act" id="a1"></div>
    </div>
@@ -213,12 +214,12 @@ legend{padding:0 8px;font-size:14px;letter-spacing:.24em;text-transform:uppercas
   <h2 data-he="אישור הגעה">Votre réponse</h2><div class="bar"></div>
   <p class="sub" data-he="תשובה אחת לכל משפחה, בבקשה.">Une réponse par famille ou par foyer, s'il vous plaît.</p>
 
-  <label for="nom" data-he="שם מלא (או «משפחת …»)">Nom et prénom (ou « Famille … »)</label>
+  <label for="nom" id="nomLab" data-he="שם מלא (או «משפחת …»)">Nom et prénom (ou « Famille … »)</label>
   <input type="text" id="nom" autocomplete="name" required>
 
   <fieldset id="fsT">
    <legend data-he="הנחת תפילין">Mise des Téfilines</legend>
-   <div class="meta" data-he="יום חמישי, 8 באפריל · 9:00 · בית הכנסת של שרנטון">Jeudi 8 avril · 9h00 · Synagogue de Charenton</div>
+   <div class="meta" data-he="יום חמישי, 8 באפריל · 8:30 · בית הכנסת של שרנטון">Jeudi 8 avril · 8h30 · Synagogue de Charenton</div>
    <div class="seg" data-ev="t"><button type="button" data-v="oui" aria-pressed="false" data-he="נגיע">Présent(s)</button><button type="button" data-v="non" aria-pressed="false" data-he="לא נגיע">Absent(s)</button></div>
    <div class="cnt hide" id="ct"></div><p class="meta lim hide" id="lt"></p>
   </fieldset>
@@ -230,8 +231,6 @@ legend{padding:0 8px;font-size:14px;letter-spacing:.24em;text-transform:uppercas
    <div class="cnt hide" id="cs"></div><p class="meta lim hide" id="ls"></p>
   </fieldset>
 
-  <label for="tel" data-he="טלפון (לא חובה)">Téléphone (facultatif)</label>
-  <input type="tel" id="tel" autocomplete="tel" inputmode="tel">
 
   <label for="msg" data-he="ברכה ללני (לא חובה)">Un mot pour Lenny (facultatif)</label>
   <textarea id="msg"></textarea>
@@ -258,7 +257,7 @@ let RID = '';
 try{ RID = localStorage.getItem('lenny_rid') || ''; if(!RID){ RID = Math.random().toString(36).slice(2,12) + Date.now().toString(36); localStorage.setItem('lenny_rid', RID); } }catch(_){}
 
 const EV = {
- t:{t:'Mise des Téfilines de Lenny',th:'הנחת תפילין – לני',d:'20270408T090000/20270408T113000',loc:'Synagogue de Charenton, 42 ter rue des Bordeaux, 94220 Charenton-le-Pont'},
+ t:{t:'Mise des Téfilines de Lenny',th:'הנחת תפילין – לני',d:'20270408T083000/20270408T110000',loc:'Synagogue de Charenton, 42 ter rue des Bordeaux, 94220 Charenton-le-Pont'},
  s:{t:'Soirée Bar-Mitsvah de Lenny',th:'בר המצווה של לני – הערב החגיגי',d:'20270411T193000/20270412T010000',loc:'InterContinental Paris - Champs-Élysées, 64 avenue Marceau, 75008 Paris'}
 };
 const links = (e, he) => {
@@ -275,7 +274,8 @@ const $ = id => document.getElementById(id);
 
 /* ---------- langue : suffixe -he dans le lien (ou #he) ---------- */
 const HASH = decodeURIComponent((location.hash||'').slice(1));
-const HE = /(^|-)he$/.test(HASH);
+const HE = /(^|-)he(?=-|$)/.test(HASH);
+const MUS = (/(?:^|-)m([123])$/.exec(HASH) || [0,'1'])[1];
 const T = (fr, he) => HE ? he : fr;
 if(HE){
  document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl';
@@ -289,7 +289,7 @@ if(HE){
 /* lien personnel : #i-<id>-<e><a><c>-<nom hex>-<signature> */
 let G = null, GCODE = '';
 {
- const m = /^i-([a-z0-9]{4,12})-([123])(\d)(\d)-([0-9a-f]{0,200})-([0-9a-f]{12})(?=$|-(?:he|fr)$)/.exec(HASH);
+ const m = /^i-([a-z0-9]{4,12})-([123])(\d)(\d)-([0-9a-f]{0,200})-([0-9a-f]{12})(?=$|-)/.exec(HASH);
  if(m){
   let nom = '';
   try{ nom = new TextDecoder().decode(new Uint8Array((m[5].match(/../g)||[]).map(x => parseInt(x,16)))); }catch(_){}
@@ -312,7 +312,7 @@ if(SOLO) document.querySelectorAll('.seg button').forEach(x => x.textContent = x
 if(!(KIDS && ADULTS)){ $('ct').style.gridTemplateColumns = $('cs').style.gridTemplateColumns = '1fr'; }
 
 if(G){
- if(G.nom){ $('for').textContent = T('Invitation pour ','הזמנה עבור ') + G.nom; $('nom').value = G.nom; }
+ if(G.nom){ $('for').textContent = T('Invitation pour ','הזמנה עבור ') + G.nom; $('nom').value = G.nom; $('nom').classList.add('hide'); $('nomLab').classList.add('hide'); }
  if(!INV.t){ $('evT').classList.add('hide'); $('fsT').classList.add('hide'); }
  if(!INV.s){ $('evS').classList.add('hide'); $('fsS').classList.add('hide'); }
  if(!INV.t || !INV.s){ $('evV').classList.add('hide'); $('ev').classList.add('one'); }
@@ -345,7 +345,7 @@ const line = (ev,label) => st[ev]==='na' ? '' : st[ev]==='oui'
  : `❌ ${label}${T(' : absent(s)',': לא נגיע')}`;
 
 const fmt = d => new Date(d).toLocaleDateString(T('fr-FR','he-IL'),{day:'numeric',month:'long'});
-const recapText = (nom,tel,msg) => [line('t',T('Mise des Téfilines (jeu. 8 avril, 9h)','הנחת תפילין (יום ה׳, 8 באפריל, 9:00)')), line('s',T('Soirée (dim. 11 avril, 19h30)','הערב החגיגי (יום א׳, 11 באפריל, 19:30)'))].filter(Boolean).join('\n') + (msg ? '\n\n💬 ' + msg : '');
+const recapText = (nom,tel,msg) => [line('t',T('Mise des Téfilines (jeu. 8 avril, 8h30)','הנחת תפילין (יום ה׳, 8 באפריל, 8:30)')), line('s',T('Soirée (dim. 11 avril, 19h30)','הערב החגיגי (יום א׳, 11 באפריל, 19:30)'))].filter(Boolean).join('\n') + (msg ? '\n\n💬 ' + msg : '');
 function showDone(nom, maj, txt){
  $('mTitle').textContent = T('Merci ' + nom + ' !', 'תודה, ' + nom + '!');
  $('mNote').textContent = maj ? T('Votre réponse a bien été mise à jour.','תשובתכם עודכנה.') : T('Votre réponse a bien été enregistrée.','תשובתכם נשמרה בהצלחה.');
@@ -361,7 +361,7 @@ $('f').addEventListener('submit', async e => {
  const vide = ['t','s'].find(ev => st[ev]==='oui' && (ADULTS ? st[ev+'a'] : 0) + (KIDS ? st[ev+'c'] : 0) === 0);
  if(vide){ $('err').textContent = HE ? 'נא לציין לפחות משתתף אחד עבור ' + (vide==='t' ? 'הנחת התפילין' : 'הערב החגיגי') + ', או לבחור «לא נגיע».' : 'Indiquez au moins une personne pour ' + (vide==='t' ? 'la mise des Téfilines' : 'la soirée') + ', ou choisissez « Absent(s) ».'; return; }
  $('err').textContent = ''; $('alt').classList.add('hide');
- const tel = $('tel').value.trim(), msg = $('msg').value.trim();
+ const tel = '', msg = $('msg').value.trim();
  const kid = k => KIDS ? st[k] : 0;
  const data = {nom, tel, t:st.t, ta:ADULTS?st.ta:0, tc:kid('tc'), s:st.s, sa:ADULTS?st.sa:0, sc:kid('sc'), msg, id: G ? G.id : RID, g: GCODE};
  const b = $('bSend'); b.disabled = true; b.textContent = T('Envoi…','שולח…');
@@ -392,14 +392,20 @@ try{
 /* ---------- écran d'accueil + musique ---------- */
 {
  const intro = $('intro'), hero = $('hero'), mus = $('mus'), snd = $('snd');
- let hasAudio = true;
- mus.addEventListener('error', () => { hasAudio = false; snd.classList.add('hide'); });
+ let hasAudio = true, started = false;
+ const SRC1 = 'musique.mp3';
+ mus.addEventListener('error', () => {
+  if(!mus.src.endsWith(SRC1)){ mus.src = SRC1; mus.load(); if(started) mus.play().then(() => { fadeTo(.75, 1800); snd.classList.remove('hide'); setIcon(true); }).catch(() => {}); return; }   // fichier absent : musique 1
+  hasAudio = false; snd.classList.add('hide');
+ });
+ mus.src = MUS === '1' ? SRC1 : 'musique' + MUS + '.mp3';
  document.body.classList.add('locked');
  $('heroSlot').appendChild(hero);           // l'animation (re)démarre sur l'écran d'accueil
  if(G && G.nom) $('go').textContent = G.nom + T(', ouvrez l’invitation',', פתחו את ההזמנה');
  const setIcon = on => { $('sndW').style.display = on ? '' : 'none'; $('sndX').style.display = on ? 'none' : ''; snd.setAttribute('aria-label', on ? T('Couper la musique','השתקת המוזיקה') : T('Remettre la musique','הפעלת המוזיקה')); snd.setAttribute('aria-pressed', String(!on)); };
  const fadeTo = (v, ms) => { const s = mus.volume, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / ms); try{ mus.volume = s + (v - s) * k; }catch(_){} if(k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
  $('go').addEventListener('click', () => {
+  started = true;
   if(hasAudio){
    try{ mus.volume = 0; }catch(_){}
    const p = mus.play();
